@@ -1,0 +1,317 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Temukan bunga dan tanaman hias pilihan di BERLIAN FLORIST.">
+  <title>BERLIAN FLORIST | Bloom with Love</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- PROMO -->
+  <div class="promo">
+    🌷 SPECIAL FLOWER COLLECTION — Hadirkan keindahan setiap hari!
+  </div>
+
+  <!-- HEADER -->
+  <header>
+    <nav class="navbar">
+      <a href="#home" class="logo">BERLIAN<span>FLORIST.</span></a>
+
+      <div class="nav-links">
+        <a href="#home">Beranda</a>
+        <a href="#produk">Koleksi</a>
+        <a href="#keunggulan">Keunggulan</a>
+        <a href="#testimoni">Testimoni</a>
+        <a href="#kontak">Kontak</a>
+      </div>
+
+      <button class="cart-button" onclick="lihatKeranjang()">
+        🛒 <span id="jumlah">0</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <main id="home">
+    <section class="hero">
+      <div class="hero-content">
+        <span class="eyebrow">✦ BLOOM WITH LOVE ✦</span>
+
+        <h1>
+          Bunga Indah,<br>
+          <span>Kenangan</span> Istimewa.
+        </h1>
+
+        <p>
+          Setiap bunga punya cerita. Temukan rangkaian bunga
+          dan tanaman hias pilihan untuk menghadirkan
+          kebahagiaan bagi orang tersayang.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#produk" class="primary-btn">Belanja Sekarang →</a>
+          <a href="#tentang" class="secondary-btn">Kenali Kami</a>
+        </div>
+
+        <div class="trust">
+          <span>🌿 Produk pilihan</span>
+          <span>💚 Pelayanan ramah</span>
+        </div>
+      </div>
+
+      <div class="hero-photo">
+        <img
+          src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=1000"
+          alt="Rangkaian bunga cantik">
+        <div class="photo-caption">
+          <span>FLOWER OF THE DAY</span>
+          <strong>Make every moment bloom.</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- KATEGORI -->
+    <section class="category-strip">
+      <div>🌷 <span>Bunga Segar</span></div>
+      <div>🪴 <span>Tanaman Hias</span></div>
+      <div>💐 <span>Buket Spesial</span></div>
+      <div>🎁 <span>Hadiah Istimewa</span></div>
+    </section>
+
+    <!-- PRODUK -->
+    <section class="products section" id="produk">
+      <div class="section-title">
+        <span class="eyebrow">OUR BEST COLLECTION</span>
+        <h2>Temukan Favoritmu</h2>
+        <p>Koleksi cantik untuk memperindah setiap momen.</p>
+      </div>
+
+      <div class="filter-area">
+        <input
+          type="search"
+          id="pencarian"
+          placeholder="Cari bunga atau tanaman..."
+          oninput="filterProduk()">
+
+        <select id="kategori" onchange="filterProduk()">
+          <option value="semua">Semua Produk</option>
+          <option value="tanaman">Tanaman Hias</option>
+          <option value="bunga">Bunga</option>
+        </select>
+      </div>
+
+      <div class="product-grid">
+
+        <article class="product-card" data-category="tanaman">
+          <div class="product-image">
+            <img
+              src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?w=700"
+              alt="Monstera">
+            <span class="product-badge">BEST SELLER</span>
+          </div>
+          <div class="product-info">
+            <span class="product-category">TANAMAN HIAS</span>
+            <h3>Monstera</h3>
+            <p>Tanaman dekorasi dengan tampilan daun unik.</p>
+            <div class="buy-row">
+              <strong>Rp75.000</strong>
+              <button onclick="tambahKeranjang('Monstera',75000)">+ Beli</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card" data-category="tanaman">
+          <div class="product-image">
+            <img
+              src="https://images.unsplash.com/photo-1485955900006-10f4d324d411?w=700"
+              alt="Sukulen">
+            <span class="product-badge">FAVORIT</span>
+          </div>
+          <div class="product-info">
+            <span class="product-category">TANAMAN MINI</span>
+            <h3>Sukulen</h3>
+            <p>Tanaman mungil untuk mempercantik meja.</p>
+            <div class="buy-row">
+              <strong>Rp35.000</strong>
+              <button onclick="tambahKeranjang('Sukulen',35000)">+ Beli</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card" data-category="bunga">
+          <div class="product-image">
+            <img
+              src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=700"
+              alt="Buket bunga">
+            <span class="product-badge">PILIHAN</span>
+          </div>
+          <div class="product-info">
+            <span class="product-category">FLOWER GIFT</span>
+            <h3>Buket Bunga</h3>
+            <p>Rangkaian bunga cantik untuk hadiah spesial.</p>
+            <div class="buy-row">
+              <strong>Rp100.000</strong>
+              <button onclick="tambahKeranjang('Buket Bunga',100000)">+ Beli</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card" data-category="bunga">
+          <div class="product-image">
+            <img
+              src="https://images.unsplash.com/photo-1520763185298-1b434c919102?w=700"
+              alt="Bunga tulip">
+            <span class="product-badge">NEW COLLECTION</span>
+          </div>
+          <div class="product-info">
+            <span class="product-category">FLOWER COLLECTION</span>
+            <h3>Bunga Tulip</h3>
+            <p>Bunga elegan untuk momen penuh makna.</p>
+            <div class="buy-row">
+              <strong>Rp85.000</strong>
+              <button onclick="tambahKeranjang('Bunga Tulip',85000)">+ Beli</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <p class="price-note">
+        *Harga dan ketersediaan produk dapat dikonfirmasi melalui WhatsApp.
+      </p>
+    </section>
+
+    <!-- PROMO BANNER -->
+    <section class="offer">
+      <div>
+        <span class="eyebrow">A LITTLE GIFT, A LOT OF LOVE</span>
+        <h2>Berikan Bunga,<br>Bagikan Kebahagiaan.</h2>
+        <p>Temukan pilihan bunga untuk ulang tahun, hadiah, dan momen istimewa.</p>
+        <a href="#produk" class="light-btn">Lihat Koleksi →</a>
+      </div>
+      <div class="offer-emoji">💐</div>
+    </section>
+
+    <!-- KEUNGGULAN -->
+    <section class="advantages section" id="keunggulan">
+      <div class="section-title">
+        <span class="eyebrow">WHY BERLIAN FLORIST?</span>
+        <h2>Mengapa Memilih Kami?</h2>
+        <p>Kami ingin setiap pengalaman belanja terasa menyenangkan.</p>
+      </div>
+
+      <div class="advantage-grid">
+        <div class="advantage-card">
+          <span>🌱</span>
+          <h3>Pilihan Menarik</h3>
+          <p>Berbagai bunga dan tanaman hias untuk pilihanmu.</p>
+        </div>
+
+        <div class="advantage-card">
+          <span>💚</span>
+          <h3>Pelayanan Ramah</h3>
+          <p>Kami siap membantu memberikan informasi produk.</p>
+        </div>
+
+        <div class="advantage-card">
+          <span>💬</span>
+          <h3>Pemesanan Mudah</h3>
+          <p>Pesan produk dengan praktis melalui WhatsApp.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TENTANG -->
+    <section class="about section" id="tentang">
+      <div class="about-image">
+        <img
+          src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=900"
+          alt="Tanaman dan bunga">
+      </div>
+
+      <div class="about-content">
+        <span class="eyebrow">OUR STORY</span>
+        <h2>Keindahan Alam dalam Setiap Pilihan.</h2>
+        <p>
+          BERLIAN FLORIST hadir untuk membawa keindahan
+          bunga dan kesegaran tanaman ke dalam kehidupan
+          sehari-hari.
+        </p>
+        <p>
+          Kami ingin menjadi pilihan untuk menemukan
+          hadiah, dekorasi, dan tanaman yang sesuai
+          dengan kebutuhanmu.
+        </p>
+        <a href="#kontak" class="primary-btn">Hubungi Kami →</a>
+      </div>
+    </section>
+
+    <!-- TESTIMONI -->
+    <section class="testimonials section" id="testimoni">
+      <div class="section-title">
+        <span class="eyebrow">CUSTOMER EXPERIENCE</span>
+        <h2>Kata Mereka</h2>
+        <p>Pengalaman pelanggan bersama BERLIAN FLORIST.</p>
+      </div>
+
+      <div class="testimonial-grid">
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p>"Pilihan bunganya cantik dan cocok untuk hadiah."</p>
+          <strong>Pelanggan BERLIAN</strong>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p>"Pelayanannya ramah dan informasi produknya jelas."</p>
+          <strong>Pelanggan BERLIAN</strong>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p>"Suka dengan pilihan tanaman hiasnya. Menarik!"</p>
+          <strong>Pelanggan BERLIAN</strong>
+        </div>
+      </div>
+      <p class="price-note">Contoh tampilan testimoni. Ganti dengan ulasan pelanggan asli setelah tersedia.</p>
+    </section>
+
+    <!-- KONTAK -->
+    <section class="contact" id="kontak">
+      <span class="eyebrow">LET'S MAKE SOMETHING BEAUTIFUL</span>
+      <h2>Sudah Menemukan Favoritmu?</h2>
+      <p>Hubungi kami untuk bertanya tentang produk dan pemesanan.</p>
+      <button onclick="pesanWhatsApp()" class="primary-btn">
+        Pesan Melalui WhatsApp →
+      </button>
+    </section>
+
+  </main>
+
+  <!-- KERANJANG -->
+  <div class="cart-modal" id="cartModal">
+    <div class="cart-content">
+      <button class="close" onclick="tutupKeranjang()">×</button>
+      <h2>Keranjang Belanja 🛒</h2>
+      <div id="isiKeranjang">Belum ada produk.</div>
+      <h3>Total: <span id="total">Rp0</span></h3>
+      <button class="checkout-button" onclick="checkout()">
+        Lanjutkan Pemesanan
+      </button>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <h2>BERLIAN<span>FLORIST.</span></h2>
+    <p>Bloom with Love, Grow with Happiness.</p>
+    <a href="https://wa.me/6282188640337">WhatsApp: 0821-8864-0337</a>
+    <small>© 2026 BERLIAN FLORIST. All Rights Reserved.</small>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
